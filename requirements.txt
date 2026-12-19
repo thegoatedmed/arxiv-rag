@@ -1,2 +1,7 @@
 arxiv
+requests
 pypdf
+rank_bm25
+sentence-transformers
+chromadb
+pytest

@@ -2,9 +2,9 @@
 import json
 import pathlib
 import time
-import urllib.request
 
 import arxiv
+import requests  # uses certifi's certificates, so it works on python.org installs on macOS
 
 QUERY = "cat:cs.CL OR cat:cs.IR OR cat:cs.LG"  # NLP, information retrieval, machine learning
 N_PAPERS = 300                                  # start small; raise later
@@ -22,7 +22,10 @@ def main():
             pid = r.get_short_id()
             pdf = PDF_DIR / f"{pid}.pdf"
             if not pdf.exists():
-                urllib.request.urlretrieve(r.pdf_url, pdf)
+                resp = requests.get(r.pdf_url, timeout=60,
+                                    headers={"User-Agent": "arxiv-rag research project"})
+                resp.raise_for_status()
+                pdf.write_bytes(resp.content)
                 time.sleep(3)  # arXiv asks for polite, slow downloads
             meta.write(json.dumps({
                 "id": pid,
