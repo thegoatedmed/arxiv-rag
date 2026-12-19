@@ -12,3 +12,14 @@ def test_overlap_and_coverage():
 def test_short_and_empty_text():
     assert chunk_words("only five words right here") == ["only five words right here"]
     assert chunk_words("") == []
+
+
+def test_broken_unicode_is_removed(tmp_path, monkeypatch):
+    import rag.chunk as chunk
+
+    class FakePage:
+        def extract_text(self):
+            return "graph neural \udc80networks"
+
+    monkeypatch.setattr(chunk, "PdfReader", lambda path: type("R", (), {"pages": [FakePage()]})())
+    assert chunk.pdf_text("x.pdf") == "graph neural networks"

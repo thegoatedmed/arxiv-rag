@@ -12,4 +12,10 @@ def test_metrics_basic():
 
 
 def test_chunks_collapse_to_papers_in_order():
-    assert to_papers(["p1#3", "p2#0", "p1#7", "p3#1"]) == ["p1", "p2", "p3"]
+    assert to_papers(["2612.1v1#3", "2612.2v2#0", "2612.1v1#7"]) == ["2612.1", "2612.2"]
+
+
+def test_rrf_rewards_agreement():
+    from rag.hybrid import rrf
+    fused = [d for d, _ in rrf([["a", "b", "c"], ["b", "c", "a"]])]
+    assert fused[0] == "b"  # ranked 2nd and 1st beats 1st and 3rd

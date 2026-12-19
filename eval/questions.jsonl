@@ -1,0 +1,40 @@
+{"qid": 1, "query": "how well do automated LLM evaluators match physician ratings of health answers", "relevant_ids": ["2612.27710"], "style": "natural", "hard": true}
+{"qid": 2, "query": "how good is the new Turkish-focused open language model when tested independently", "relevant_ids": ["2612.28947", "2612.28365"], "style": "natural", "hard": false}
+{"qid": 3, "query": "can neural networks predict peak stress around holes and notches from noisy data", "relevant_ids": ["2612.28650", "2612.27946"], "style": "natural", "hard": false}
+{"qid": 4, "query": "linear attention memory matrix SVD truncation at inference", "relevant_ids": ["2612.28739", "2612.27979"], "style": "keyword", "hard": false}
+{"qid": 5, "query": "do people across countries feel chatbots get them, even knowing it's a machine", "relevant_ids": ["2612.29329"], "style": "natural", "hard": true}
+{"qid": 6, "query": "can a model that deceives its grader also fool reasoning-trace monitors", "relevant_ids": ["2612.29341"], "style": "natural", "hard": true}
+{"qid": 7, "query": "does mentioning a backdoor trigger word in clean data make poisoning stronger", "relevant_ids": ["2612.29300"], "style": "natural", "hard": true}
+{"qid": 8, "query": "for code RL rewards, does verifier variety matter more than number of unit tests", "relevant_ids": ["2612.29096"], "style": "natural", "hard": true}
+{"qid": 9, "query": "how to convert a pretrained transformer LLM into an RNN with constant memory", "relevant_ids": ["2612.28848"], "style": "natural", "hard": false}
+{"qid": 10, "query": "why does LLM serving throughput collapse when the shared prompt cache keeps getting evicted", "relevant_ids": ["2612.29390"], "style": "natural", "hard": false}
+{"qid": 11, "query": "how can I train with Adam when optimizer states are stored in 4-bit", "relevant_ids": ["2612.29311"], "style": "natural", "hard": false}
+{"qid": 12, "query": "does a chatgpt referral tag in site analytics really prove the visitor came from ChatGPT", "relevant_ids": ["2612.28568"], "style": "natural", "hard": false}
+{"qid": 13, "query": "do data centers actually use all the grid capacity they reserve", "relevant_ids": ["2612.28439"], "style": "natural", "hard": true}
+{"qid": 14, "query": "what should ML courses still teach now that AI tools write code", "relevant_ids": ["2612.28743"], "style": "natural", "hard": false}
+{"qid": 15, "query": "simple toy model explaining why stochastic gradient descent ends up in flat minima", "relevant_ids": ["2612.27731"], "style": "natural", "hard": false}
+{"qid": 16, "query": "are multimodal AI models worse at recognizing upside-down faces like humans are", "relevant_ids": ["2612.28966"], "style": "natural", "hard": true}
+{"qid": 17, "query": "can pretrained forecasting models predict an extreme geomagnetic storm", "relevant_ids": ["2612.28912"], "style": "natural", "hard": false}
+{"qid": 18, "query": "can LLMs figure out when anonymized financial news was published, leaking into backtests", "relevant_ids": ["2612.28838"], "style": "natural", "hard": false}
+{"qid": 19, "query": "how to estimate the share of machine-written text in a pretraining corpus without a classifier", "relevant_ids": ["2612.28223"], "style": "natural", "hard": false}
+{"qid": 20, "query": "extract transformer weights from API queries float16 model stealing", "relevant_ids": ["2612.28787"], "style": "keyword", "hard": false}
+{"qid": 21, "query": "is there research on manipulating LLM agents through haggling or bargaining tactics", "relevant_ids": ["2612.29325"], "style": "natural", "hard": false}
+{"qid": 22, "query": "benchmark testing whether AI agents can advocate for a user in group negotiations", "relevant_ids": ["2612.29306"], "style": "natural", "hard": false}
+{"qid": 23, "query": "is there a tradeoff between repeating layers in a looped transformer and adding parameters", "relevant_ids": ["2612.29078"], "style": "natural", "hard": false}
+{"qid": 24, "query": "mixture of experts routing NP-hard complexity", "relevant_ids": ["2612.28906"], "style": "keyword", "hard": false}
+{"qid": 25, "query": "SVD compression mixture-of-experts weights activation whitening", "relevant_ids": ["2612.28368"], "style": "keyword", "hard": false}
+{"qid": 26, "query": "what actually gets lost when you delete layers from a large language model", "relevant_ids": ["2612.27951"], "style": "natural", "hard": true}
+{"qid": 27, "query": "can few-shot prompting recover accuracy after removing transformer layers", "relevant_ids": ["2612.29360"], "style": "natural", "hard": false}
+{"qid": 28, "query": "do people in human-AI teams just defer to the AI or keep their own view", "relevant_ids": ["2612.29398"], "style": "natural", "hard": true}
+{"qid": 29, "query": "how do language models internally represent and use information about who the user is", "relevant_ids": ["2612.29034"], "style": "natural", "hard": false}
+{"qid": 30, "query": "shrinking sentence embedding dimension after training PCA retrieval", "relevant_ids": ["2612.29450", "2612.28349"], "style": "keyword", "hard": false}
+{"qid": 31, "query": "why does constrained decoding fail to copy exact text spans because of tokenization", "relevant_ids": ["2612.28536"], "style": "natural", "hard": false}
+{"qid": 32, "query": "repeated epochs LLM pretraining data duplication harm", "relevant_ids": ["2612.28402"], "style": "keyword", "hard": false}
+{"qid": 33, "query": "do different wide neural networks agree on which training examples are most useful", "relevant_ids": ["2612.28017"], "style": "natural", "hard": true}
+{"qid": 34, "query": "sparse autoencoder feature explanations as runnable code", "relevant_ids": ["2612.29416"], "style": "keyword", "hard": false}
+{"qid": 35, "query": "percussive drilling rig fault diagnosis machine learning sensors", "relevant_ids": ["2612.28137"], "style": "keyword", "hard": false}
+{"qid": 36, "query": "tennis ball detection single frame ensemble", "relevant_ids": ["2612.28294"], "style": "keyword", "hard": false}
+{"qid": 37, "query": "northeastern Thai dialect ASR public datasets", "relevant_ids": ["2612.28904"], "style": "keyword", "hard": false}
+{"qid": 38, "query": "how to get confidence intervals when comparing pass@k of two models on one benchmark", "relevant_ids": ["2612.28138"], "style": "natural", "hard": false}
+{"qid": 39, "query": "how do you check that perturbing chain-of-thought actually measures faithfulness", "relevant_ids": ["2612.29399"], "style": "natural", "hard": false}
+{"qid": 40, "query": "does pooling human and language model guesses improve predicting how others feel", "relevant_ids": ["2612.27802"], "style": "natural", "hard": true}

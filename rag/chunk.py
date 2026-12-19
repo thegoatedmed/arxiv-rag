@@ -16,6 +16,9 @@ def pdf_text(path):
     if refs:
         text = text[:refs[-1].start()]
     text = re.sub(r"-\n(\w)", r"\1", text)  # re-join words hyphenated across lines
+    # some PDFs (maths symbols, odd fonts) give broken unicode "surrogate" characters
+    # that crash the tokenizer later, so drop them here
+    text = text.encode("utf-8", "ignore").decode("utf-8")
     return re.sub(r"\s+", " ", text).strip()
 
 
