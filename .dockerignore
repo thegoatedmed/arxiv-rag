@@ -1,0 +1,10 @@
+.venv/
+.git/
+__pycache__/
+data/pdfs/
+data/papers.jsonl
+*.log
+.env
+HANDOFF_PROMPT.md
+eval/
+tests/

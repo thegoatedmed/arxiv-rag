@@ -5,3 +5,6 @@ rank_bm25
 sentence-transformers
 chromadb
 pytest
+fastapi
+uvicorn
+httpx
