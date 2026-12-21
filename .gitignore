@@ -4,3 +4,5 @@ __pycache__/
 data/
 index/
 .DS_Store
+*.log
+HANDOFF_PROMPT.md

@@ -68,14 +68,23 @@ def main():
         "keyword": [q for q in questions if q.get("style") == "keyword"],
         "hard": [q for q in questions if q.get("hard")],
     }
-    print("| Setup | Questions | Recall@1 | Recall@5 | Recall@10 | MRR@10 | nDCG@10 | p50 latency |")
-    print("|---|---|---|---|---|---|---|---|")
+    lines = [f"Corpus: {len({c['paper_id'] for c in chunks})} papers, {len(chunks)} chunks. "
+             f"Test set: {len(questions)} questions.\n",
+             "| Setup | Questions | Recall@1 | Recall@5 | Recall@10 | MRR@10 | nDCG@10 | p50 latency |",
+             "|---|---|---|---|---|---|---|---|"]
+    for line in lines:
+        print(line)
     for name, engine in engines.items():
         for subset, qs in subsets.items():
             if not qs:
                 continue
             r1, r5, r10, mrr, ndcg, ms = score(engine, qs)
-            print(f"| {name} | {subset} ({len(qs)}) | {r1:.3f} | {r5:.3f} | {r10:.3f} | {mrr:.3f} | {ndcg:.3f} | {ms:.0f} ms |")
+            line = f"| {name} | {subset} ({len(qs)}) | {r1:.3f} | {r5:.3f} | {r10:.3f} | {mrr:.3f} | {ndcg:.3f} | {ms:.0f} ms |"
+            print(line)
+            lines.append(line)
+    with open("eval/results.md", "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    print("\nsaved to eval/results.md")
 
 
 if __name__ == "__main__":
