@@ -6,3 +6,4 @@ index/
 .DS_Store
 *.log
 HANDOFF_PROMPT.md
+static/data/

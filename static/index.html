@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>arXiv RAG: ask 1,000 recent AI papers</title>
+<style>
+  :root { --fg:#1a1a1a; --muted:#666; --line:#e3e3e3; --accent:#2b59c3; --warn:#9a5b00; --on-accent:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#eee; --muted:#aaa; --line:#333; --accent:#8fb0ff; --warn:#e0a84d; --on-accent:#0b1530; } body { background:#121212; } }
+  body { font: 16px/1.55 system-ui, -apple-system, sans-serif; color: var(--fg); max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
+  h1 { font-size: 1.5rem; margin-bottom: .2rem; }
+  p.sub, .meta { color: var(--muted); }
+  p.sub { margin-top: 0; }
+  form { display: flex; gap: .5rem; flex-wrap: wrap; margin: 1.2rem 0 .6rem; }
+  input { flex: 1 1 320px; padding: .6rem .8rem; font-size: 1rem; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--fg); }
+  button { padding: .6rem 1rem; font-size: 1rem; border-radius: 8px; border: none; background: var(--accent); color: var(--on-accent); font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: wait; }
+  .answer { white-space: pre-wrap; border-left: 3px solid var(--accent); padding: .2rem 0 .2rem 1rem; }
+  .warn { color: var(--warn); font-size: .9rem; }
+  .meta { font-size: .85rem; }
+  ol { padding-left: 1.2rem; } li { margin-bottom: .8rem; }
+  a { color: var(--accent); }
+  .chunk { color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>Ask 1,000 recent AI papers</h1>
+<p class="sub">Semantic search over 32,372 chunks of arXiv cs.CL, cs.IR and cs.LG papers, running entirely in your browser.
+<a href="https://github.com/thegoatedmed/arxiv-rag">Code and evaluation</a></p>
+
+<form id="f">
+  <input type="text" id="q" placeholder="e.g. can few-shot prompting recover accuracy after removing layers?" required minlength="3" maxlength="500">
+  <button id="go" disabled>Loading…</button>
+</form>
+<p class="meta" id="status">Loading the search model and index (about 50 MB, once)…</p>
+<div id="out"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
