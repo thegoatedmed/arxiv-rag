@@ -2,6 +2,8 @@
 
 **At 3.5x the corpus, dense retrieval held up best, and reranking only paid off for keyword queries.**
 
+**[Live demo](https://moh15574x-arxiv-rag.static.hf.space)**: ask a question and get an answer that cites its papers. Search runs entirely in your browser.
+
 This project searches recent arXiv papers in NLP, information retrieval and machine learning ([cs.CL](https://arxiv.org/list/cs.CL/recent), [cs.IR](https://arxiv.org/list/cs.IR/recent), [cs.LG](https://arxiv.org/list/cs.LG/recent)). It compares keyword search (BM25), embedding search (dense), a mix of the two (hybrid) and a cross-encoder reranker on a hand-written test set of 40 questions, and it measures both quality and speed. Then it grows the corpus from 300 to 1,000 papers to see what breaks.
 
 ## How it works
@@ -35,7 +37,16 @@ python -m rag.chunk                 # PDFs -> data/chunks.jsonl
 python -m rag.dense                 # build the embedding index
 python -m rag.search "how do you evaluate retrieval in RAG systems"
 python -m rag.evaluate --rerank     # score every setup on eval/questions.jsonl
-pytest
+python -m pytest
+```
+
+Cited answers need a free [Groq](https://console.groq.com/keys) key:
+
+```bash
+export GROQ_API_KEY=gsk_...
+python -m rag.answer "can few-shot prompting recover accuracy after removing transformer layers"
+uvicorn rag.api:app --port 7860     # web page at localhost:7860, API docs at /docs
+docker build -t arxiv-rag . && docker run -p 7860:7860 -e GROQ_API_KEY arxiv-rag
 ```
 
 ### Example
@@ -105,13 +116,28 @@ Full 300-paper results: [`eval/results_300.md`](eval/results_300.md).
 - **Offer hybrid + rerank as a "best quality" mode** for keyword-style and exact-term searches, where it clearly helps, at about 400 ms.
 - **Not done yet:** a faster BM25 (a sparse-matrix implementation such as `bm25s`) should bring hybrid latency back down, and a larger test set would make the smaller differences meaningful.
 
+## Cited answers
+
+`rag/answer.py` takes the top 6 chunks (at most 2 from any one paper), numbers them, and asks `openai/gpt-oss-20b` (on Groq's free tier) to answer only from them, ending every sentence with its source numbers. If the sources don't cover the question, it must reply with one fixed sentence, and the code then drops all citations.
+
+The model doesn't always follow the citation rule, so the code checks: any sentence without a `[n]` is returned as `uncited_sentences` and shown as a warning. The check is strict on purpose. It also flags sentences that are supported but cited only at the end of the paragraph, so it signals "look closer" rather than proving a hallucination.
+
+## Serving and demo
+
+- **API** (`rag/api.py`, FastAPI): `GET /search`, `POST /answer` and `GET /health`, in two modes: `dense` (default) and `rerank` (hybrid + cross-encoder, loaded on first use). The Dockerfile uses CPU-only PyTorch, bakes in both models and the index, and runs as a non-root user.
+- **Live demo** (`static/`, free): Hugging Face now charges for Docker Spaces, so the public demo is a static page instead. `scripts/export_static.py` exports every chunk vector as int8 (12 MB), and the browser embeds the question with the same bge-small model ([transformers.js](https://huggingface.co/docs/transformers.js), quantized ONNX) and scores all 32,372 chunks itself, in under 100 ms on a laptop. Chunk text is fetched in shards only for the results shown.
+- **Answers in the demo** go through a small [Cloudflare Worker](worker/worker.js) that holds the Groq key as a secret, fixes the instructions server-side, and only accepts requests from the demo page, so visitors need no key and the key never reaches the browser.
+- **Trade-off:** the demo has dense search only. The reranker and BM25 need the full server, which the Docker image provides.
+
 ## Roadmap
 
 - [x] Fetch, chunk, BM25, dense, hybrid, rerank, evaluation
 - [x] Scale from 300 to 1,000 papers and compare
-- [ ] Answer generation with citations
-- [ ] FastAPI service and Docker image
-- [ ] Live demo on Hugging Face Spaces
+- [x] Answer generation with citations and an uncited-sentence check
+- [x] FastAPI service and Docker image
+- [x] Free live demo (static Space + Cloudflare Worker)
+- [ ] Measure answer quality (citation precision, faithfulness) on the test set
+- [ ] Faster BM25 (sparse matrix) to bring hybrid latency back down
 
 ## License
 
