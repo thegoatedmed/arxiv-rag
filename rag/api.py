@@ -1,5 +1,6 @@
 """HTTP API: uvicorn rag.api:app --port 7860
 
+GET  /                             -> demo web page
 GET  /health                       -> corpus size and which modes are ready
 GET  /search?q=...&mode=dense&k=5  -> ranked papers with their best chunk
 POST /answer {"question": "...", "mode": "dense"} -> cited answer
@@ -7,17 +8,20 @@ POST /answer {"question": "...", "mode": "dense"} -> cited answer
 mode is "dense" (fast, default) or "rerank" (hybrid + cross-encoder, slower, best on keyword queries).
 The rerank engine is built on first use, because BM25 over every chunk takes a while to load.
 """
+import pathlib
 import re
 import time
 from contextlib import asynccontextmanager
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
 from rag.answer import Answerer
 
 Mode = Literal["dense", "rerank"]
+WEB_PAGE = pathlib.Path(__file__).with_name("web.html")
 
 
 def base_id(pid):
@@ -65,6 +69,10 @@ def create_app(engines=None):
 
     app = FastAPI(title="arXiv RAG", lifespan=lifespan,
                   description="Search and cited answers over recent arXiv AI papers.")
+
+    @app.get("/", response_class=HTMLResponse, include_in_schema=False)
+    def home():
+        return WEB_PAGE.read_text(encoding="utf-8")
 
     @app.get("/health")
     def health():

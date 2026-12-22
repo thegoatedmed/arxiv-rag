@@ -57,3 +57,9 @@ def test_answer_without_key_is_503(monkeypatch):
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
     with client() as c:
         assert c.post("/answer", json={"question": "what is dense retrieval"}).status_code == 503
+
+
+def test_home_serves_the_web_page():
+    with client() as c:
+        r = c.get("/")
+    assert r.status_code == 200 and "Ask 1,000 recent AI papers" in r.text

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>arXiv RAG: ask 1,000 recent AI papers</title>
+<style>
+  :root { --fg:#1a1a1a; --muted:#666; --line:#e3e3e3; --accent:#2b59c3; --warn:#9a5b00; --on-accent:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#eee; --muted:#aaa; --line:#333; --accent:#8fb0ff; --warn:#e0a84d; --on-accent:#0b1530; } body { background:#121212; } }
+  body { font: 16px/1.55 system-ui, -apple-system, sans-serif; color: var(--fg); max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
+  h1 { font-size: 1.5rem; margin-bottom: .2rem; }
+  p.sub { color: var(--muted); margin-top: 0; }
+  form { display: flex; gap: .5rem; flex-wrap: wrap; margin: 1.2rem 0; }
+  input[type=text] { flex: 1 1 320px; padding: .6rem .8rem; font-size: 1rem; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--fg); }
+  select, button { padding: .6rem .8rem; font-size: 1rem; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--fg); }
+  button { background: var(--accent); color: var(--on-accent); font-weight: 600; border: none; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: wait; }
+  .answer { white-space: pre-wrap; border-left: 3px solid var(--accent); padding: .2rem 0 .2rem 1rem; }
+  .warn { color: var(--warn); font-size: .9rem; }
+  .meta { color: var(--muted); font-size: .85rem; }
+  ol { padding-left: 1.2rem; } li { margin-bottom: .8rem; }
+  a { color: var(--accent); }
+  .chunk { color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>Ask 1,000 recent AI papers</h1>
+<p class="sub">Retrieval over arXiv cs.CL, cs.IR and cs.LG papers, with answers that cite their sources.
+<a href="https://github.com/thegoatedmed/arxiv-rag">Code and evaluation</a> · <a href="/docs">API</a></p>
+
+<form id="f">
+  <input type="text" id="q" placeholder="e.g. can few-shot prompting recover accuracy after removing layers?" required minlength="3" maxlength="500">
+  <select id="mode" title="Retrieval mode">
+    <option value="dense">Dense (fast)</option>
+    <option value="rerank">Hybrid + rerank (best for keywords)</option>
+  </select>
+  <button id="go">Ask</button>
+</form>
+
+<div id="out"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+$("f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const question = $("q").value.trim(), mode = $("mode").value;
+  $("go").disabled = true;
+  $("out").innerHTML = '<p class="meta">Searching and writing an answer…</p>';
+  try {
+    const [ans, srch] = await Promise.all([
+      fetch("/answer", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question, mode})}),
+      fetch(`/search?q=${encodeURIComponent(question)}&mode=${mode}&k=5`),
+    ]);
+    const a = await ans.json(), s = await srch.json();
+    let html = "";
+    if (ans.ok) {
+      html += `<h2>Answer</h2><div class="answer">${esc(a.answer)}</div>`;
+      if (a.uncited_sentences.length)
+        html += `<p class="warn">${a.uncited_sentences.length} sentence(s) have no citation and may not come from the papers.</p>`;
+      if (a.citations.length)
+        html += "<h3>Cited</h3><ul>" + a.citations.map(c =>
+          `<li>${c.numbers.map(n => `[${n}]`).join("")} <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.title)}</a></li>`).join("") + "</ul>";
+      html += `<p class="meta">Answer in ${a.latency_ms} ms</p>`;
+    } else {
+      html += `<p class="warn">Answer unavailable: ${esc(a.detail ? JSON.stringify(a.detail) : String(ans.status))}</p>`;
+    }
+    if (srch.ok) {
+      html += `<h2>Top papers</h2><p class="meta">${esc(s.mode)} search in ${s.latency_ms} ms</p><ol>` + s.results.map(r =>
+        `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a><div class="chunk">${esc(r.chunk.slice(0, 280))}…</div></li>`).join("") + "</ol>";
+    }
+    $("out").innerHTML = html;
+  } catch (err) {
+    $("out").innerHTML = `<p class="warn">Something went wrong: ${esc(String(err))}</p>`;
+  } finally {
+    $("go").disabled = false;
+  }
+});
+</script>
+</body>
+</html>

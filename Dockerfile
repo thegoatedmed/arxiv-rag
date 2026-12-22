@@ -21,6 +21,8 @@ RUN pip install --no-cache-dir --user -r requirements.txt
 # download both models at build time so the first request isn't slow
 RUN python -c "from sentence_transformers import SentenceTransformer, CrossEncoder; \
 SentenceTransformer('BAAI/bge-small-en-v1.5'); CrossEncoder('cross-encoder/ms-marco-MiniLM-L6-v2')"
+# the models are now in the image, so never call the Hub at runtime (faster start, no rate limits)
+ENV HF_HUB_OFFLINE=1
 
 COPY --chown=user rag/ rag/
 COPY --chown=user data/chunks.jsonl data/chunks.jsonl
